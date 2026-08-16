@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Mes Réservations{% endblock %}
+
+{% block content %}
+<h2>Mes Réservations</h2>
+<table class="table">
+  <thead>
+    <tr><th>Animal</th><th>Activité</th><th>Créneau</th><th>Tarif</th><th>Baladeur</th><th>Email</th><th>Statut</th></tr>
+  </thead>
+  <tbody>
+    {% for res in reservations %}
+      <tr>
+        <td>{{ res.animal.nom_animal }}</td>
+        <td>{{ res.activite.activite }}</td>
+        <td>{{ res.activite.creneau }}</td>
+        <td>{{ res.activite.tarif}} €</td>
+        <td>
+            {{ res.activite.baladeur.prenom_baladeur }}
+            {{ res.activite.baladeur.nom_baladeur }}
+        </td>
+        <td>{{ res.activite.baladeur.utilisateur.email}}</td>
+        <td>{{ res.statut_reservation }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

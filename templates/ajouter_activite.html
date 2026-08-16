@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Ajouter une Activité{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-header">Ajouter une Nouvelle Activité</div>
+    <form method="POST">
+        <div class="mb-3">
+            <label for="activite_name" class="form-label">Nom de l'activité</label>
+            <select class="form-select" id="activite_name" name="activite_name" required>
+                <option value="" disabled selected>Sélectionner un type d'activité</option>
+                <option value="Garde">Garde</option>
+                <option value="Balade">Balade</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="creneau" class="form-label">Créneau</label>
+            <select class="form-select" id="creneau" name="creneau" required>
+                <option value="" disabled selected>Sélectionner un créneau</option>
+                <option value="Matin">Matin</option>
+                <option value="Après-midi">Après-midi</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="nombre_animaux" class="form-label">Nombre max. d'animaux (entre 1 et 7)</label>
+            <input type="number" class="form-control" id="nombre_animaux" name="nombre_animaux" min="1" max="7" required>
+        </div>
+        <div class="mb-3">
+            <label for="type_animal" class="form-label">Type d'animal (pour cette activité)</label>
+            <select class="form-select" id="type_animal" name="type_animal" required>
+                <option value="" disabled selected>Sélectionner un type</option>
+                <option value="Chien">Chien</option>
+                <option value="Chat">Chat</option>
+                <option value="Tous">Tous types</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="tarif" class="form-label">Tarif (€)</label>
+            <input type="number" step="0.01" class="form-control" id="tarif" name="tarif" min="0" required>
+        </div>
+        <div class="d-grid">
+            <button type="submit" class="btn btn-primary">Ajouter l'activité</button>
+        </div>
+        <p class="text-center mt-3">
+            <a href="{{ url_for('profil.profil') }}" class="text-link">Retour au profil</a>
+        </p>
+    </form>
+</div>
+{% endblock %}

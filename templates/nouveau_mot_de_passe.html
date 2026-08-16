@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Nouveau mot de passe{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-header">Nouveau mot de passe</div>
+    <form method="POST">
+        <div class="mb-3">
+            <label for="new_password" class="form-label visually-hidden">Nouveau mot de passe</label>
+            <input type="password" class="form-control" id="new_password" name="new_password" placeholder="Nouveau mot de passe" required>
+        </div>
+        <div class="mb-3">
+            <label for="confirm_password" class="form-label visually-hidden">Confirmer le nouveau mot de passe</label>
+            <input type="password" class="form-control" id="confirm_password" name="confirm_password" placeholder="Confirmer le nouveau mot de passe" required>
+        </div>
+        <div class="d-grid">
+            <button type="submit" class="btn btn-primary">Changer le mot de passe</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+

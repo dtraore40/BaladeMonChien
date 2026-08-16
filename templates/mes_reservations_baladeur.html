@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Réservations Baladeur{% endblock %}
+
+{% block content %}
+<h2>Réservations Reçues</h2>
+<p>Total des revenus : {{ revenus_total }} €</p>
+<table class="table">
+  <thead>
+    <tr><th>Animal</th><th>Activité</th><th>Créneau</th><th>Tarif</th><th>Proprio</th><th>Email</th><th>Statut</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    {% for res in reservations %}
+      <tr>
+        <td>{{ res.animal.nom_animal }}</td>
+        <td>{{ res.activite.activite }}</td>
+        <td>{{ res.activite.creneau }}</td>
+        <td>{{ res.activite.tarif}} €</td>
+        <td>
+            {{ res.animal.proprietaire.prenom_proprio }}
+            {{  res.animal.proprietaire.nom_proprio }}
+        </td>
+        <td>{{ res.animal.proprietaire.utilisateur.email}}</td>
+        <td>{{ res.statut_reservation }}</td>
+        <td>
+          {% if res.statut_reservation == 'en attente' %}
+            <form method="POST" action="{{ url_for('reservations.confirmer_reservation', reservation_id=res.id_reservation) }}">
+                <button type="submit" class="btn btn-success btn-sm">Confirmer</button>
+            </form>
+          {% elif res.statut_reservation == 'confirmée' %}
+            <form method="POST" action="{{ url_for('reservations.valider_reservation', reservation_id=res.id_reservation) }}">
+                <button type="submit" class="btn btn-primary btn-sm">Valider</button>
+            </form>
+          {% else %}
+            Réalisée
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

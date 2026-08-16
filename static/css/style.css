@@ -1,0 +1,172 @@
+body {
+    padding-top: 65px;
+    font-family: 'Arial', sans-serif;
+    background-color: #f8f9fa;
+    color: #343a40;
+}
+
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1030;
+    background-color: #4a90e2; 
+}
+
+
+.navbar-brand, .nav-link {
+    color: white !important;
+}
+
+.navbar-brand:hover, .nav-link:hover {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.hero-section {
+    background-image: url('../images/dog_hero.jpg'); 
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 100px 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.card {
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.form-control {
+    border-radius: 8px;
+}
+
+.btn-primary {
+    background-color: #4a90e2;
+    border-color: #4a90e2;
+    border-radius: 8px;
+}
+
+.btn-primary:hover {
+    background-color: #357ABD;
+    border-color: #357ABD;
+}
+
+.container {
+    max-width: 960px; 
+}
+
+.alert-flash {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1050;
+    animation: fadeOut 5s forwards;
+}
+
+@keyframes fadeOut {
+    0% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; display: none; }
+}
+
+/* Styles spécifiques aux formulaires */
+.form-container {
+    background-color: #cfe2f3; 
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    max-width: 450px; 
+    margin: 50px auto; 
+}
+
+.form-header {
+    background-color: #7ab7ec; /* Couleur de l'en-tête du formulaire */
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-text {
+    font-size: 0.9em;
+    color: #6c757d;
+}
+
+.text-link {
+    color: #4a90e2;
+    text-decoration: none;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+/* Tableau de bord */
+.search-bar {
+    background-color: #e9ecef;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 30px;
+}
+
+.activity-card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.activity-card h5 {
+    color: #4a90e2;
+    margin-bottom: 10px;
+}
+
+.activity-card p {
+    margin-bottom: 5px;
+}
+
+.profile-icon-wrapper {
+    position: relative;
+    cursor: pointer;
+    margin-left: 20px;
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: 100%; 
+    right: 0;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    min-width: 150px;
+    z-index: 1000; 
+    display: none; 
+}
+
+.profile-dropdown.show {
+    display: block; 
+}
+
+.profile-dropdown a {
+    color: #333;
+    padding: 10px 15px;
+    text-decoration: none;
+    display: block;
+}
+
+.profile-dropdown a:hover {
+    background-color: #f8f9fa;
+}
+
+

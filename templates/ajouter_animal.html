@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Ajouter un Animal{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-header">Ajouter un Nouvel Animal</div>
+    <form method="POST">
+        <div class="mb-3">
+            <label for="nom_animal" class="form-label">Nom de l'animal</label>
+            <input type="text" class="form-control" id="nom_animal" name="nom_animal" required>
+        </div>
+        <div class="mb-3">
+            <label for="type_animal" class="form-label">Type d'animal</label>
+            <select class="form-select" id="type_animal" name="type_animal" required>
+                <option value="" disabled selected>Sélectionner un type</option>
+                <option value="Chien">Chien</option>
+                <option value="Chat">Chat</option>
+            </select>
+        </div>
+        <div class="d-grid">
+            <button type="submit" class="btn btn-primary">Ajouter l'animal</button>
+        </div>
+        <p class="text-center mt-3">
+            <a href="{{ url_for('profil.profil') }}" class="text-link">Retour au profil</a>
+        </p>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-header">Inscription</div>
+    <form method="POST">
+        <div class="mb-3">
+            <label for="id_utilisateur" class="form-label visually-hidden">Identifiant utilisateur</label>
+            <input type="text" class="form-control" id="id_utilisateur" name="id_utilisateur" placeholder="Choisissez un identifiant (Ex: monpseudo)" value="{{ form_data.id_utilisateur if form_data else '' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="nom" class="form-label visually-hidden">Nom</label>
+            <input type="text" class="form-control" id="nom" name="nom" placeholder="Nom" value="{{ form_data.nom if form_data else '' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="prenom" class="form-label visually-hidden">Prénom</label>
+            <input type="text" class="form-control" id="prenom" name="prenom" placeholder="Prénom" value="{{ form_data.prenom if form_data else '' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="localisation" class="form-label visually-hidden">Localisation</label>
+            <input type="text" class="form-control" id="localisation" name="localisation" placeholder="Localisation (Ex : Rennes)" value="{{ form_data.localisation if form_data else '' }}">
+        </div>
+        <div class="mb-3">
+            <label for="email" class="form-label visually-hidden">E-mail</label>
+            <input type="email" class="form-control" id="email" name="email" placeholder="E-mail" value="{{ form_data.email if form_data else '' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="statut_compte" class="form-label visually-hidden">Statut du compte</label>
+            <select class="form-select" id="statut_compte" name="statut_compte" required>
+                <option value="" disabled selected>Statut du compte</option>
+                <option value="proprietaire" {% if form_data and form_data.statut_compte == 'proprietaire' %}selected{% endif %}>Propriétaire</option>
+                <option value="baladeur" {% if form_data and form_data.statut_compte == 'baladeur' %}selected{% endif %}>Baladeur</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="mot_de_passe" class="form-label visually-hidden">Mot de passe</label>
+            <input type="password" class="form-control" id="mot_de_passe" name="mot_de_passe" placeholder="Mot de passe" required>
+        </div>
+        <div class="mb-3">
+            <label for="confirm_mot_de_passe" class="form-label visually-hidden">Confirmer le mot de passe</label>
+            <input type="password" class="form-control" id="confirm_mot_de_passe" name="confirm_mot_de_passe" placeholder="Confirmer le mot de passe" required>
+        </div>
+        <p class="text-center mb-4">
+            Déjà inscrit ? <a href="{{ url_for('auth.connexion') }}" class="text-link">Se connecter</a>
+        </p>
+        <div class="d-grid">
+            <button type="submit" class="btn btn-primary">Valider</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,84 @@
+# =========================
+# Environnement virtuel
+# =========================
+
+.venv/
+venv/
+env/
+ENV/
+
+# =========================
+# Variables d'environnement
+# =========================
+
+.env
+.env.local
+.env.*.local
+
+!.env.example
+
+# =========================
+# Python
+# =========================
+
+**pycache**/
+*.py[cod]
+*$py.class
+
+*.pyo
+*.pyd
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+.coverage
+htmlcov/
+
+# =========================
+# IDE / Editeurs
+# =========================
+
+.vscode/
+.idea/
+*.swp
+*.swo
+
+.DS_Store
+Thumbs.db
+
+# =========================
+# Logs
+# =========================
+
+*.log
+logs/
+
+# =========================
+# Bases de données locales
+# =========================
+
+*.sqlite
+*.sqlite3
+*.db
+
+# =========================
+# Fichiers temporaires
+# =========================
+
+*.tmp
+*.temp
+*.bak
+*~
+
+# =========================
+# OS
+# =========================
+
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini

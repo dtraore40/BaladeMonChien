@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Mon Profil{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Mon Profil</h2>
+
+    <div class="card p-4 mb-4">
+        <h4 class="card-title mb-3">Informations Générales</h4>
+        <p><strong>Identifiant:</strong> {{ user.id_utilisateur }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Type de compte:</strong> {{ user_status | capitalize }}</p>
+
+        {% if profile_info %}
+            {% if user_status == 'proprietaire' %}
+                <p><strong>Nom:</strong> {{ profile_info.nom_proprio }}</p>
+                <p><strong>Prénom:</strong> {{ profile_info.prenom_proprio }}</p>
+                <p><strong>Localisation:</strong> {{ profile_info.localisation_proprio }}</p>
+            {% elif user_status == 'baladeur' %}
+                <p><strong>Nom:</strong> {{ profile_info.nom_baladeur }}</p>
+                <p><strong>Prénom:</strong> {{ profile_info.prenom_baladeur }}</p>
+                <p><strong>Localisation:</strong> {{ profile_info.localisation_baladeur }}</p>
+            {% endif %}
+        {% else %}
+            <p class="text-danger">Impossible de charger les informations de profil détaillées.</p>
+        {% endif %}
+        </div>
+
+    {% if user_status == 'proprietaire' %}
+    <div class="card p-4 mb-4">
+        <h4 class="card-title mb-3">Mes Animaux</h4>
+        <a href="{{ url_for('profil.ajouter_animal') }}" class="btn btn-primary mb-3">Ajouter un Animal</a>
+        {% if items %}
+            <ul class="list-group">
+                {% for animal in items %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    {{ animal.nom_animal }} ({{ animal.type_animal }})
+                    <form action="{{ url_for('profil.retirer_animal', animal_id=animal.id_animal) }}" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir retirer cet animal ?');">
+                        <button type="submit" class="btn btn-danger btn-sm">Retirer</button>
+                    </form>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Vous n'avez pas encore d'animaux enregistrés.</p>
+        {% endif %}
+    </div>
+    {% elif user_status == 'baladeur' %}
+    <div class="card p-4 mb-4">
+        <h4 class="card-title mb-3">Mes Activités</h4>
+        <a href="{{ url_for('profil.ajouter_activite') }}" class="btn btn-primary mb-3">Ajouter une Activité</a>
+        {% if items %}
+            <ul class="list-group">
+                {% for activite in items %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    {{ activite.activite }} - {{ activite.creneau }} ({{ activite.type_animal }}) - {{ activite.tarif }}€
+                    <form action="{{ url_for('profil.retirer_activite', activite_id=activite.id_activite) }}" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir retirer cette activité ? Toutes les réservations associées seront annulées.');">
+                        <button type="submit" class="btn btn-danger btn-sm">Retirer</button>
+                    </form>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Vous n'avez pas encore d'activités proposées.</p>
+        {% endif %}
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

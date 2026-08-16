@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Tableau de Bord{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Bienvenue, {{ session.user_name if 'user_name' in session else 'Utilisateur' }} !</h2>
+
+    <div class="search-bar p-3 mb-4 rounded">
+        <form method="POST" action="{{ url_for('main.tableau_de_bord') }}">
+            <h5 class="mb-3">Rechercher des activités</h5>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6 col-lg-4"> 
+                    <label for="filter_activite_type" class="form-label visually-hidden">Type d'activité</label>
+                    <select class="form-select" id="filter_activite_type" name="filter_activite_type">
+                        <option value="">-- Type d'activité --</option> {# Option vide pour désélectionner #}
+                        <option value="Balade" {% if selected_activite_type == "Balade" %}selected{% endif %}>Balade</option>
+                        <option value="Garde" {% if selected_activite_type == "Garde" %}selected{% endif %}>Garde</option>
+                    </select>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <label for="filter_animal_type" class="form-label visually-hidden">Type d'animal</label>
+                    <select class="form-select" id="filter_animal_type" name="filter_animal_type">
+                        <option value="">-- Type d'animal --</option> {# Option vide pour désélectionner #}
+                        <option value="Chien" {% if selected_animal_type == "Chien" %}selected{% endif %}>Chien</option>
+                        <option value="Chat" {% if selected_animal_type == "Chat" %}selected{% endif %}>Chat</option>
+                    </select>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <label for="filter_creneau" class="form-label visually-hidden">Créneau</label>
+                    <select class="form-select" id="filter_creneau" name="filter_creneau">
+                        <option value="">-- Créneau --</option> 
+                        <option value="Matin" {% if selected_creneau == "Matin" %}selected{% endif %}>Matin</option>
+                        <option value="Après-midi" {% if selected_creneau == "Après-midi" %}selected{% endif %}>Après-midi</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <label for="search_localisation" class="form-label visually-hidden">Localisation</label>
+                    <input type="text" class="form-control" id="search_localisation" name="search_localisation" placeholder="Localisation" value="{{ search_localisation if search_localisation else '' }}">
+                </div>
+                <div class="col-md-4">
+                    <label for="search_tarif_min" class="form-label visually-hidden">Tarif Min</label>
+                    <input type="number" step="0.01" class="form-control" id="search_tarif_min" name="search_tarif_min" placeholder="Tarif Min" value="{{ search_tarif_min if search_tarif_min else '' }}">
+                </div>
+                <div class="col-md-4">
+                    <label for="search_tarif_max" class="form-label visually-hidden">Tarif Max</label>
+                    <input type="number" step="0.01" class="form-control" id="search_tarif_max" name="search_tarif_max" placeholder="Tarif Max" value="{{ search_tarif_max if search_tarif_max else '' }}">
+                </div>
+            </div>
+            <div class="d-grid">
+                <button class="btn btn-primary" type="submit"><i class="fas fa-search"></i> Rechercher</button>
+            </div>
+        </form>
+    </div>
+
+    <h3 class="mt-5 mb-3">Activités disponibles</h3>
+    <div class="row">
+        {% if activites %}
+            {% for activite in activites %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="activity-card">
+                    <h5>{{ activite.activite }}</h5>
+                    <p><strong>Créneau:</strong> {{ activite.creneau }}</p>
+                    <p><strong>Type d'animal:</strong> {{ activite.type_animal }}</p>
+                    <p><strong>Animaux max :</strong> {{ activite.nombre_animaux }}</p>
+
+                    {% if activite.places_disponibles > 0 %}
+                        <p class="text-success">
+                            <strong>Places disponibles :</strong>
+                            {{ activite.places_disponibles }}
+                        </p>
+                    {% else %}
+                        <p class="text-danger"> <strong>Activité complète</strong></p>
+                    {% endif %}
+
+                    <p><strong>Tarif:</strong> {{ activite.tarif }} €</p>
+                    <p><strong>Baladeur:</strong> {{ activite.baladeur.prenom_baladeur }} {{ activite.baladeur.nom_baladeur }}</p>
+                    <p><strong>Localisation:</strong> {{ activite.baladeur.localisation_baladeur }} </p>
+
+                    {% if session.user_status == 'proprietaire' %}
+                        {% if activite.places_disponibles > 0 %}
+                            <form action="{{ url_for('reservations.reserver_activite', activite_id=activite.id_activite) }}" method="POST">
+
+                                <div class="input-group mt-3">
+
+                                    <select class="form-select form-select-sm" name="selected_animal_id" required>
+                                        <option value="" disabled selected> Sélectionner un animal </option>
+
+                                        {% if owner_animals %}
+                                            {% for animal in owner_animals %}
+                                                <option value="{{ animal.id_animal }}">
+                                                    {{ animal.nom_animal }}
+                                                    ({{ animal.type_animal }})
+                                                </option>
+                                            {% endfor %}
+                                        {% else %}
+                                            <option value="" disabled> Aucun animal enregistré </option>
+                                        {% endif %}
+                                    </select>
+
+                                    <button type="submit" class="btn btn-sm btn-success"> Réserver </button>
+                                </div>
+                            </form>
+
+                        {% else %}
+                            <button type="button" class="btn btn-sm btn-secondary mt-3" disabled> Activité complète </button>
+                        {% endif %}
+
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>Aucune activité disponible pour le moment correspondant à vos critères de recherche.</p>
+        {% endif %}
+    </div>
+
+    {% if session.user_status == 'proprietaire' %}
+        <h3 class="mt-5 mb-3">Vos animaux</h3>
+        <div class="row">
+            {% if owner_animals %}
+                {% for animal in owner_animals %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="activity-card">
+                        <h5>{{ animal.nom_animal }}</h5>
+                        <p><strong>Type:</strong> {{ animal.type_animal }}</p>
+                        <form action="{{ url_for('profil.retirer_animal', animal_id=animal.id_animal) }}" method="POST">
+                            <button type="submit" class="btn btn-sm btn-danger">Retirer</button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>Vous n'avez pas encore ajouté d'animaux. <a href="{{ url_for('profil.ajouter_animal') }}">Ajoutez-en un ici</a>.</p>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

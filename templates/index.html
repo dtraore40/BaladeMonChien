@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center py-5">
+    <div class="container">
+        <h1 class="display-4 mb-4">BaladeMonChien.com</h1>
+        <p class="lead mb-5">
+            Découvrez BaladeMonChien.com, la plateforme idéale pour offrir à votre chien des promenades sécurisées et agréables.
+            Réservez facilement une balade avec nos promeneurs passionnés, adaptés à tous les besoins de votre compagnon.
+            Simplifiez votre quotidien tout en assurant le bonheur et la santé de votre chien ! Inscrivez-vous dès aujourd'hui.
+        </p>
+        <div class="d-grid gap-3 col-md-6 mx-auto">
+            <a href="{{ url_for('auth.connexion') }}" class="btn btn-primary btn-lg">Connexion</a>
+            <a href="{{ url_for('auth.inscription') }}" class="btn btn-primary btn-lg">Inscription</a>
+        </div>
+    </div>
+</div>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Pourquoi choisir BaladeMonChien.com ?</h2>
+        <div class="row text-center">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 p-4">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">Promeneurs vérifiés</h5>
+                        <p class="card-text">Tous nos baladeurs sont passionnés, expérimentés et vérifiés pour la sécurité de votre animal.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 p-4">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">Flexibilité des horaires</h5>
+                        <p class="card-text">Réservez des balades qui correspondent à votre emploi du temps et aux besoins de votre compagnon.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 p-4">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">Communauté engagée</h5>
+                        <p class="card-text">Rejoignez une communauté d'amoureux des animaux et partagez vos expériences.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Découvrez nos compagnons heureux !</h2>
+        <div id="dogCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="{{ url_for('static', filename='img_1.jpg') }}" class="d-block w-100 rounded-lg" alt="[Image d'un enfant promenant un chien]" onerror="this.onerror=null;this.src='https://placehold.co/800x400/CCCCCC/333333?text=Image+non+disponible';">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Des promenades joyeuses</h5>
+                        <p>Votre animal profite pleinement de chaque sortie.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ url_for('static', filename='img_2.png') }}" class="d-block w-100 rounded-lg" alt="[Image de deux caniches en promenade]" onerror="this.onerror=null;this.src='https://placehold.co/800x400/CCCCCC/333333?text=Image+non+disponible';">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Des amis pour la vie</h5>
+                        <p>Nos baladeurs créent des liens uniques avec vos animaux.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ url_for('static', filename='img_3.jpg') }}" class="d-block w-100 rounded-lg" alt="[Image d'une personne faisant du jogging avec un chien]" onerror="this.onerror=null;this.src='https://placehold.co/800x400/CCCCCC/333333?text=Image+non+disponible';">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Activités adaptées</h5>
+                        <p>Que ce soit une balade calme ou une course énergique, nous avons ce qu'il faut.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ url_for('static', filename='img_4.jpg') }}" class="d-block w-100 rounded-lg" alt="[Image d'un beagle tenant une laisse]" onerror="this.onerror=null;this.src='https://placehold.co/800x400/CCCCCC/333333?text=Image+non+disponible';">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Prêt pour l'aventure !</h5>
+                        <p>Votre compagnon attend avec impatience sa prochaine balade.</p>
+                    </div>
+                </div>
+                 <div class="carousel-item">
+                    <img src="{{ url_for('static', filename='img_5.jpg') }}" class="d-block w-100 rounded-lg" alt="[Image d'un labrador tenant une laisse]" onerror="this.onerror=null;this.src='https://placehold.co/800x400/CCCCCC/333333?text=Image+non+disponible';">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Le bonheur à chaque pas</h5>
+                        <p>Des moments inoubliables pour votre chien.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#dogCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Précédent</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#dogCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Suivant</span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container text-center">
+        <h2 class="mb-4">Prêt à commencer l'aventure ?</h2>
+        <p class="lead mb-4">Rejoignez notre communauté dès aujourd'hui et offrez le meilleur à votre fidèle compagnon.</p>
+        <a href="{{ url_for('auth.inscription') }}" class="btn btn-primary btn-lg">S'inscrire Maintenant</a>
+    </div>
+</section>
+
+<footer class="bg-dark text-white py-4 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h5>À propos de nous</h5>
+                <p>BaladeMonChien.com est une plateforme dédiée à la mise en relation de propriétaires d'animaux et de baladeurs passionnés.</p>
+            </div>
+            <div class="col-md-4">
+                <h5>Liens rapides</h5>
+                <ul class="list-unstyled">
+                    <li><a href="{{ url_for('main.index') }}" class="text-white-50">Accueil</a></li>
+                    <li><a href="{{ url_for('auth.connexion') }}" class="text-white-50">Connexion</a></li>
+                    <li><a href="{{ url_for('auth.inscription') }}" class="text-white-50">Inscription</a></li>
+                    <li><a href="#" class="text-white-50">Politique de confidentialité</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5>Contactez-nous</h5>
+                <p>Email: contact@balademonchien.com</p>
+                <p>Téléphone: +33 x xx xx xx xx</p>
+                <div class="social-icons">
+                    <a href="#" class="text-white me-2"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-white me-2"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <hr class="my-3 border-secondary">
+        <div class="text-center text-white-50">
+            <p>&copy; 2025 BaladeMonChien.com. Tous droits réservés.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> <!-- Pour les icônes sociales -->
+
+
+<style>
+    /* Section d'accueil avec image de fond */
+    .hero-section {
+        background: url('{{ url_for("static", filename="img.jpg") }}') no-repeat center center;
+        background-size: cover;
+        color: white;
+        padding: 100px 0;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Images du carrousel */
+    .carousel-item img {
+        height: 400px;
+        object-fit: cover;
+        width: 100%;
+    }
+
+    /* Légendes du carrousel */
+    .carousel-caption {
+        background-color: rgba(0, 0, 0, 0.5);
+        border-radius: 8px;
+        padding: 10px 20px;
+        bottom: 20px;
+    }
+
+    /* Fond sombre pour les sections */
+    .bg-dark {
+        background-color: #343a40 !important;
+    }
+
+    /* Texte blanc avec opacité réduite */
+    .text-white-50 {
+        color: rgba(255, 255, 255, 0.7) !important;
+    }
+
+    /* Icônes sociales */
+    .social-icons a {
+        font-size: 1.5rem;
+        margin-right: 10px;
+        color: inherit;
+        transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+        color: #4a90e2;
+    }
+</style>
+
+
+{% endblock %}
